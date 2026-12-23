@@ -148,7 +148,7 @@ flowchart TD
 
 ## 📂 Project Structure
 
-```text
+<pre>
 premora/
 ├── public/
 │   └── images/                         # High-res studio editorial photography
@@ -174,7 +174,7 @@ premora/
 ├── next.config.ts                      # output: "export" • images: { unoptimized: true }
 ├── package.json
 └── tsconfig.json
-```
+</pre>
 
 <details>
 <summary><b>Deployment Configuration (<code>next.config.ts</code>)</b></summary>
