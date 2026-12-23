@@ -148,9 +148,6 @@ flowchart TD
 
 ## 📂 Project Structure
 
-<details>
-<summary><b>Click to expand folder architecture</b></summary>
-
 ```text
 premora/
 ├── public/
@@ -177,59 +174,6 @@ premora/
 ├── next.config.ts                      # output: "export" • images: { unoptimized: true }
 ├── package.json
 └── tsconfig.json
-```
-
-</details>
-
-<div align="center">
-
-![---](https://github.com/Dark-Vinaal/Assets/blob/main/preloads/goldline.svg)
-
-</div>
-
-## 🚀 Getting Started
-
-### 1. Clone & Install
-
-```bash
-git clone https://github.com/Dark-Vinaal/premora.git
-cd premora
-npm install
-```
-
-### 2. Run Locally
-
-```bash
-npm run dev
-```
-
-Open **[http://localhost:3000](http://localhost:3000)** in your browser.
-
-### 3. Build Static Export (Zero-Cost Vercel Ready)
-
-```bash
-npm run build
-```
-
-This compiles the entire application into a lightweight static bundle inside `out/`—requiring **zero server compute** or paid image transformation quotas on Vercel's free Hobby tier.
-
-<div align="center">
-
-![---](https://github.com/Dark-Vinaal/Assets/blob/main/preloads/goldline.svg)
-
-</div>
-
-## 🌐 Deployment Pipeline
-
-```mermaid
-sequenceDiagram
-    participant Dev as Local Dev (Antigravity)
-    participant GH as GitHub Repo (main)
-    participant V as Vercel Hobby (Free CDN)
-    Dev->>GH: git push origin main
-    GH->>V: Auto-trigger static build
-    V->>V: next build (output: "export")
-    V-->>Dev: Live Global HTTPS Deployment
 ```
 
 <details>
