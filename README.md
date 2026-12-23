@@ -1,7 +1,6 @@
 <div align="center">
 
-<!-- Animated Editorial Header -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B0B0D,50:141417,100:C6A87C&height=180&section=header&text=PREMORA&fontSize=58&fontColor=F5F0EB&fontAlignY=42&desc=Premium%20Aura%20%E2%80%A2%20Curated%20Luxury%20Showcase&descSize=16&descAlignY=62&descColor=C6A87C&animation=fadeIn" width="100%" alt="Premora Banner" />
+<img src="https://github.com/Dark-Vinaal/Assets/blob/main/preloads/premora.svg" width="100%" alt="Premora Banner" />
 
 <p align="center">
   <em>"Luxury is never loud—it is felt in the weight of a movement, the silence of a grand tourer, and the linger of a rare note."</em>
@@ -9,7 +8,6 @@
 
 <br />
 
-<!-- Shields.io Tech & Status Badges -->
 <p align="center">
   <img src="https://img.shields.io/badge/Next.js-16_Static_Export-0B0B0D?style=for-the-badge&logo=nextdotjs&logoColor=C6A87C" alt="Next.js" />
   <img src="https://img.shields.io/badge/TypeScript-5.x-0B0B0D?style=for-the-badge&logo=typescript&logoColor=C6A87C" alt="TypeScript" />
@@ -18,37 +16,55 @@
   <img src="https://img.shields.io/badge/Framer_Motion-GPU_60fps-0B0B0D?style=for-the-badge&logo=framer&logoColor=C6A87C" alt="Framer Motion" />
 </p>
 
-<!-- Shields.io Tech & Status Badges -->
+<p align="center">
+  <img src="https://readme-typing-svg.herokuapp.com?font=Cormorant+Garamond&weight=600&size=28&duration=2800&pause=900&color=C6A87C&center=true&vCenter=true&width=1100&lines=PREMORA+%E2%80%94+PREMIUM+AURA...;ENTERING+THE+PRIVATE+COLLECTION...;CURATED+EXCLUSIVITY+VERIFIED...;WELCOME+TO+THE+ART+OF+LUXURY." alt="Premora Intro" />
+  <br>
+  <img src="https://readme-typing-svg.herokuapp.com?font=Cormorant+Garamond&weight=500&size=22&duration=3200&pause=1100&color=C6A87C&center=true&vCenter=true&width=1400&lines=LUXURY+IS+NEVER+LOUD.;ELEGANCE+MEETS+EXCELLENCE.;RARITY+IS+THE+ULTIMATE+CURRENCY.;TIMELESS+OVER+TRENDY.;CRAFTED+FOR+THE+DISCERNING+FEW.;PRECISION+THAT+OUTLIVES+ERAS.;SILENT+POWER.+EFFORTLESS+GRACE.;WHERE+HERITAGE+BECOMES+LEGACY.;NOT+JUST+OWNED+%E2%80%94+COLLECTED.;THE+FINEST+THINGS+WAIT+FOR+NO+ONE.;DESIGNED+WITH+RESTRAINT+AND+POISE.;ROYALTY+WITHOUT+THE+CROWN.;FROM+Haute+Horology+TO+ICONIC+MACHINES.;PURE+SOPHISTICATION+IN+EVERY+PIXEL.;WELCOME+TO+PREMORA." alt="Premora Taglines" />
+</p>
 
 <p align="center">
-  <a href="https://github.com/Dark-Vinaal/premora">
-    <img src="https://img.shields.io/github/stars/Dark-Vinaal/premora?style=flat-square&color=C6A87C&labelColor=141417" alt="Stars" />
+  <a href="https://github.com/Dark-Vinaal/Premora/stargazers">
+    <img src="https://img.shields.io/github/stars/Dark-Vinaal/Premora?style=for-the-badge&color=C6A87C&labelColor=0B0B0D&logo=github&logoColor=C6A87C" alt="Stars" />
   </a>
-  <a href="https://github.com/Dark-Vinaal/premora/network/members">
-    <img src="https://img.shields.io/github/forks/Dark-Vinaal/premora?style=flat-square&color=C6A87C&labelColor=141417" alt="Forks" />
+  <a href="https://github.com/Dark-Vinaal/Premora/network/members">
+    <img src="https://img.shields.io/github/forks/Dark-Vinaal/Premora?style=for-the-badge&color=C6A87C&labelColor=0B0B0D&logo=github&logoColor=C6A87C" alt="Forks" />
   </a>
-  <img src="https://img.shields.io/badge/License-MIT-F5F0EB?style=flat-square&labelColor=141417" alt="License" />
+  <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+    <img src="https://img.shields.io/badge/License-CC_BY--NC--ND_4.0-C6A87C?style=for-the-badge&labelColor=0B0B0D&logo=creativecommons&logoColor=C6A87C" alt="CC BY-NC-ND 4.0 License" />
+  </a>
 </p>
 
 <br />
-</div> 
+</div>
 
----
+<div align="center">
+
+![---](https://github.com/Dark-Vinaal/Assets/blob/main/preloads/goldline.svg)
+
+</div>
 
 ## ✦ About Premora
 
-> **Premora** *(short for **Premium Aura**)* is a curated, frontend-only digital sanctuary showcasing the world’s most exclusive and prestigious maisons.
+> [!IMPORTANT]
+>
+> ✦ **Premora** ✦
+>
+> **Premora** _(short for **Premium Aura**)_ is a curated, frontend-only digital sanctuary showcasing the world’s most exclusive and prestigious maisons.
 
 Designed with **quiet luxury restraint**, Premora brings together four pillars of rarity under a single, unhurried editorial experience—zero clutter, zero backend bloat, and pure 60fps choreography:
 
-| Pillar | Curated Houses | Visual Language |
-| :--- | :--- | :--- |
-| **⌚ Haute Horology** | Patek Philippe • Audemars Piguet • Richard Mille • Rolex • Jacob & Co. | Macro dark-studio dials & tourbillons |
-| **🏎️ Iconic Automobiles** | Bugatti • Rolls-Royce • Ferrari • Koenigsegg | Low-angle night & studio reflections |
-| **🧥 Haute Couture** | Hermès • Louis Vuitton • Dior • Chanel • Gucci • Prada • Versace • Ralph Lauren | Moody editorial tailoring & leather |
-| **✨ Rare Perfumes** | Roja Parfums • Creed • Maison Francis Kurkdjian • Dior Privée | Backlit amber flacons & glass refraction |
+| Pillar                    | Curated Houses                                                                  | Visual Language                          |
+| :------------------------ | :------------------------------------------------------------------------------ | :--------------------------------------- |
+| **⌚ Haute Horology**     | Patek Philippe • Audemars Piguet • Richard Mille • Rolex • Jacob & Co.          | Macro dark-studio dials & tourbillons    |
+| **🏎️ Iconic Automobiles** | Bugatti • Rolls-Royce • Ferrari • Koenigsegg                                    | Low-angle night & studio reflections     |
+| **🧥 Haute Couture**      | Hermès • Louis Vuitton • Dior • Chanel • Gucci • Prada • Versace • Ralph Lauren | Moody editorial tailoring & leather      |
+| **✨ Rare Perfumes**      | Roja Parfums • Creed • Maison Francis Kurkdjian • Dior Privée                   | Backlit amber flacons & glass refraction |
 
----
+<div align="center">
+
+![---](https://github.com/Dark-Vinaal/Assets/blob/main/preloads/goldline.svg)
+
+</div>
 
 ## 🎨 Design System
 
@@ -58,14 +74,14 @@ Premora strictly avoids harsh pure black (`#000000`) and pure white (`#FFFFFF`) 
 
 <div align="center">
 
-| Swatch | Token | Hex | Role |
-| :---: | :--- | :--- | :--- |
-| ![#0B0B0D](https://img.shields.io/badge/%20-0B0B0D?style=for-the-badge&color=0B0B0D) | **Deep Obsidian** | `#0B0B0D` | Primary viewport canvas |
-| ![#141417](https://img.shields.io/badge/%20-141417?style=for-the-badge&color=141417) | **Charcoal Slate** | `#141417` | Glassmorphic cards & surfaces |
-| ![#F5F0EB](https://img.shields.io/badge/%20-F5F0EB?style=for-the-badge&color=F5F0EB) | **Warm Ivory** | `#F5F0EB` | Primary editorial typography |
-| ![#8C857B](https://img.shields.io/badge/%20-8C857B?style=for-the-badge&color=8C857B) | **Warm Taupe** | `#8C857B` | Muted metadata & micro-labels |
+|                                        Swatch                                        | Token                 | Hex       | Role                                       |
+| :----------------------------------------------------------------------------------: | :-------------------- | :-------- | :----------------------------------------- |
+| ![#0B0B0D](https://img.shields.io/badge/%20-0B0B0D?style=for-the-badge&color=0B0B0D) | **Deep Obsidian**     | `#0B0B0D` | Primary viewport canvas                    |
+| ![#141417](https://img.shields.io/badge/%20-141417?style=for-the-badge&color=141417) | **Charcoal Slate**    | `#141417` | Glassmorphic cards & surfaces              |
+| ![#F5F0EB](https://img.shields.io/badge/%20-F5F0EB?style=for-the-badge&color=F5F0EB) | **Warm Ivory**        | `#F5F0EB` | Primary editorial typography               |
+| ![#8C857B](https://img.shields.io/badge/%20-8C857B?style=for-the-badge&color=8C857B) | **Warm Taupe**        | `#8C857B` | Muted metadata & micro-labels              |
 | ![#C6A87C](https://img.shields.io/badge/%20-C6A87C?style=for-the-badge&color=C6A87C) | **Brushed Champagne** | `#C6A87C` | Hairline borders, accents & progress rails |
-| ![#E5E4E2](https://img.shields.io/badge/%20-E5E4E2?style=for-the-badge&color=E5E4E2) | **Platinum** | `#E5E4E2` | Subtle hover luminance shifts |
+| ![#E5E4E2](https://img.shields.io/badge/%20-E5E4E2?style=for-the-badge&color=E5E4E2) | **Platinum**          | `#E5E4E2` | Subtle hover luminance shifts              |
 
 </div>
 
@@ -77,20 +93,28 @@ UI / BODY / NAV     →  Plus Jakarta Sans   (300–500 • Uppercase 0.2em trac
 ICONOGRAPHY         →  Lucide React        (strokeWidth={1.25} ultra-thin)
 ```
 
----
+<div align="center">
+
+![---](https://github.com/Dark-Vinaal/Assets/blob/main/preloads/goldline.svg)
+
+</div>
 
 ## ⚡ Motion Architecture
 
 Every interaction uses **heavy, deliberate easing** (`cubic-bezier(0.22, 1, 0.36, 1)`) and strictly GPU-accelerated properties (`transform`, `opacity`, `clip-path`).
 
-| Layer | Library | Responsibility |
-| :--- | :--- | :--- |
-| **Smooth Inertia** | `Lenis` | Silky, weighted page scrolling & anchor glides (`#about`, `#contact`) |
-| **Scroll Sequences** | `GSAP + ScrollTrigger` | Pinned horizontal showcase (*The Maison Edit*) & parallax depth |
-| **Choreography** | `Framer Motion` | Line-by-line text masks, `layoutId` filter underlines, `AnimatePresence` detail drawer |
-| **Micro-Interactions** | Native CSS / Motion | Mouse-tracking champagne spotlight glow & horizontal button fill sweeps |
+| Layer                  | Library                | Responsibility                                                                         |
+| :--------------------- | :--------------------- | :------------------------------------------------------------------------------------- |
+| **Smooth Inertia**     | `Lenis`                | Silky, weighted page scrolling & anchor glides (`#about`, `#contact`)                  |
+| **Scroll Sequences**   | `GSAP + ScrollTrigger` | Pinned horizontal showcase (_The Maison Edit_) & parallax depth                        |
+| **Choreography**       | `Framer Motion`        | Line-by-line text masks, `layoutId` filter underlines, `AnimatePresence` detail drawer |
+| **Micro-Interactions** | Native CSS / Motion    | Mouse-tracking champagne spotlight glow & horizontal button fill sweeps                |
 
----
+<div align="center">
+
+![---](https://github.com/Dark-Vinaal/Assets/blob/main/preloads/goldline.svg)
+
+</div>
 
 ## 🗺️ Architecture Diagram
 
@@ -116,7 +140,11 @@ flowchart TD
     style H fill:#141417,stroke:#C6A87C,color:#F5F0EB
 ```
 
----
+<div align="center">
+
+![---](https://github.com/Dark-Vinaal/Assets/blob/main/preloads/goldline.svg)
+
+</div>
 
 ## 📂 Project Structure
 
@@ -153,7 +181,11 @@ premora/
 
 </details>
 
----
+<div align="center">
+
+![---](https://github.com/Dark-Vinaal/Assets/blob/main/preloads/goldline.svg)
+
+</div>
 
 ## 🚀 Getting Started
 
@@ -181,7 +213,11 @@ npm run build
 
 This compiles the entire application into a lightweight static bundle inside `out/`—requiring **zero server compute** or paid image transformation quotas on Vercel's free Hobby tier.
 
----
+<div align="center">
+
+![---](https://github.com/Dark-Vinaal/Assets/blob/main/preloads/goldline.svg)
+
+</div>
 
 ## 🌐 Deployment Pipeline
 
@@ -224,13 +260,19 @@ export default nextConfig;
 
 > ⭐ If you found this project useful, consider giving it a star and sharing it with fellow developers!
 
----
+<div align="center">
+
+![---](https://github.com/Dark-Vinaal/Assets/blob/main/preloads/goldline.svg)
+
+</div>
 
 ## Connect
 
-### Author 
+### Author
 
-**Vinaal R** 
+**Vinaal R**
+
+<div align="center">
 
 <p align="center">
   <a href="https://vinaalr.netlify.app/">
@@ -247,9 +289,7 @@ export default nextConfig;
   </a>
 </p>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:C6A87C,50:141417,100:0B0B0D&height=100&section=footer" width="100%" alt="Premora Footer" />
-
-<div align="center">
+<img src="https://github.com/Dark-Vinaal/Assets/blob/main/preloads/golden-bottom.svg" width="100%" alt="Premora Footer" />
   
 <sub>© 2026 PREMORA — Engineered with restraint, precision, and quiet luxury.</sub>
 
