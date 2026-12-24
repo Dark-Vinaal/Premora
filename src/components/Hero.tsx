@@ -18,9 +18,10 @@ export default function Hero() {
 
   const bgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.14]);
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.55, 0.95], [1, 0.9, 0.15]);
 
-  const handleMagneticMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleMagneticMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (e.pointerType !== "mouse") return;
     const el = buttonRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -140,8 +141,8 @@ export default function Hero() {
             ref={buttonRef}
             type="button"
             onClick={scrollToShowcase}
-            onMouseMove={handleMagneticMove}
-            onMouseLeave={handleMagneticLeave}
+            onPointerMove={handleMagneticMove}
+            onPointerLeave={handleMagneticLeave}
             style={{
               transform: `translate3d(${magnetic.x}px, ${magnetic.y}px, 0)`,
             }}
@@ -169,7 +170,7 @@ export default function Hero() {
         transition={{ duration: 1.0, delay: 1.1, ease: LUXURY_EASE }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3"
       >
-        <span className="font-sans text-[9px] uppercase tracking-[0.28em] text-[#8C857B]">
+        <span className="font-sans text-[9px] uppercase tracking-[0.28em] text-[#A39B90]">
           Scroll
         </span>
         <div className="h-8 w-[1px] bg-gradient-to-b from-[#C6A87C] to-transparent" />

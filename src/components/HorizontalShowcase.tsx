@@ -28,7 +28,8 @@ function PillarCard({
 }) {
   const [spotlight, setSpotlight] = useState({ x: 50, y: 50, active: false });
 
-  const handlePointerMove = (e: React.MouseEvent<HTMLElement>) => {
+  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== "mouse") return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * 100;
     const y = ((e.clientY - rect.top) / rect.height) * 100;
@@ -38,8 +39,8 @@ function PillarCard({
   return (
     <article
       onClick={() => onSelect(pillar.category)}
-      onMouseMove={handlePointerMove}
-      onMouseLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
       className="group relative flex flex-col justify-between flex-shrink-0 w-[84vw] sm:w-[70vw] md:w-[52vw] lg:w-[42vw] snap-start cursor-pointer border border-[#C6A87C]/20 bg-[#141417]/80 backdrop-blur-md transition-colors duration-500 hover:border-[#C6A87C]/50 overflow-hidden"
     >
       {/* Interactive Champagne Gold Spotlight Glow */}
@@ -79,13 +80,13 @@ function PillarCard({
               strokeWidth={1.25}
             />
           </div>
-          <p className="mt-4 font-sans text-sm font-light leading-relaxed text-[#8C857B]">
+          <p className="mt-4 font-sans text-sm font-light leading-relaxed text-[#A39B90]">
             {pillar.description}
           </p>
         </div>
 
         <div className="border-t border-[#C6A87C]/15 pt-4">
-          <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-[#C6A87C]/85 truncate">
+          <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-[#C6A87C]/90 truncate">
             {pillar.maisonList}
           </p>
         </div>
@@ -99,6 +100,7 @@ export default function HorizontalShowcase({
 }: HorizontalShowcaseProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -135,6 +137,31 @@ export default function HorizontalShowcase({
       mm.revert();
     };
   }, []);
+
+  const handleTrackScroll = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    if (maxScroll <= 0) {
+      setActiveSlide(0);
+      return;
+    }
+    const progress = track.scrollLeft / maxScroll;
+    const idx = Math.round(progress * (MAISON_PILLARS.length - 1));
+    setActiveSlide(Math.max(0, Math.min(MAISON_PILLARS.length - 1, idx)));
+  };
+
+  const scrollToSlide = (index: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const card = track.children[index] as HTMLElement | undefined;
+    if (card) {
+      track.scrollTo({
+        left: card.offsetLeft - 24,
+        behavior: "smooth",
+      });
+    }
+  };
 
   const handlePillarClick = (category: CollectionCategory) => {
     onSelectCategory?.(category);
@@ -180,7 +207,7 @@ export default function HorizontalShowcase({
               </span>
             </h2>
           </div>
-          <p className="font-sans text-xs uppercase tracking-[0.2em] text-[#8C857B]">
+          <p className="font-sans text-xs uppercase tracking-[0.2em] text-[#A39B90]">
             CURATED ACROSS GENEVA, PARIS &amp; MARANELLO
           </p>
         </div>
@@ -189,6 +216,7 @@ export default function HorizontalShowcase({
       {/* Horizontal Track on Desktop / Horizontal Scroll-Snap on Mobile */}
       <div
         ref={trackRef}
+        onScroll={handleTrackScroll}
         className="flex flex-row gap-6 md:gap-10 px-6 md:px-12 lg:px-16 pt-10 md:pt-8 md:pb-24 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none will-change-transform"
       >
         {MAISON_PILLARS.map((pillar) => (
@@ -201,6 +229,28 @@ export default function HorizontalShowcase({
 
         {/* Trailing spacer on desktop for clean end alignment */}
         <div className="hidden md:block shrink-0 w-12" aria-hidden="true" />
+      </div>
+
+      {/* Mobile Swipe Indicator Dots (< md) */}
+      <div
+        aria-label="Maison pillar slides"
+        className="mt-6 flex md:hidden items-center justify-center gap-3 px-6"
+      >
+        {MAISON_PILLARS.map((pillar, idx) => {
+          const isActive = idx === activeSlide;
+          return (
+            <button
+              key={pillar.id}
+              type="button"
+              onClick={() => scrollToSlide(idx)}
+              aria-label={`View pillar ${idx + 1}: ${pillar.title} ${pillar.italicWord}`}
+              aria-current={isActive ? "true" : undefined}
+              className={`cursor-pointer h-[2px] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                isActive ? "w-8 bg-[#C6A87C]" : "w-3 bg-[#C6A87C]/30"
+              }`}
+            />
+          );
+        })}
       </div>
     </section>
   );

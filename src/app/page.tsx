@@ -31,7 +31,7 @@ export default function Home() {
 
         <main className="relative flex flex-col bg-[#0B0B0D]">
           <Hero />
-          <BrandMarquee />
+          <BrandMarquee onSelectCategory={setActiveCategory} />
           <PhilosophyManifesto />
           <HorizontalShowcase onSelectCategory={setActiveCategory} />
           <EditorialGrid

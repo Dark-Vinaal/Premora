@@ -51,7 +51,7 @@ function AnimatedStat({ stat, index }: { stat: HeritageStat; index: number }) {
           {stat.label}
         </p>
       </div>
-      <p className="mt-2 font-sans text-xs font-light text-[#8C857B]">
+      <p className="mt-2 font-sans text-xs font-light text-[#A39B90]">
         {stat.detail}
       </p>
     </motion.div>
@@ -68,7 +68,7 @@ export default function PhilosophyManifesto() {
   const statementOpacity = useTransform(
     scrollYProgress,
     [0.08, 0.35, 0.72, 0.95],
-    [0.35, 1, 1, 0.45]
+    [0.65, 1, 1, 0.65]
   );
   const orbY = useTransform(scrollYProgress, [0, 1], ["-15%", "18%"]);
 
@@ -100,7 +100,7 @@ export default function PhilosophyManifesto() {
                 THE PHILOSOPHY OF RARITY
               </motion.p>
             </div>
-            <p className="mt-4 font-sans text-xs font-light leading-relaxed text-[#8C857B] max-w-xs">
+            <p className="mt-4 font-sans text-xs font-light leading-relaxed text-[#A39B90] max-w-xs">
               True luxury is never loud. It resides in the weight of hand-turned
               platinum, the patience of aged agarwood, and the silence of
               master craftsmanship.

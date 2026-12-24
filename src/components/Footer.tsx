@@ -1,6 +1,7 @@
 "use client";
 
 import { CollectionCategory } from "@/data/collections";
+import { useLenis } from "@/components/SmoothScrollProvider";
 
 interface FooterProps {
   onSelectCategory?: (category: CollectionCategory | "ALL") => void;
@@ -15,11 +16,26 @@ const FOOTER_LINKS: { label: string; category: CollectionCategory | "ALL" }[] = 
 ];
 
 export default function Footer({ onSelectCategory }: FooterProps) {
+  const lenis = useLenis();
+
   const handleLinkClick = (category: CollectionCategory | "ALL") => {
     onSelectCategory?.(category);
-    const grid = document.querySelector("#curated-grid");
-    if (grid) {
-      grid.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (lenis) {
+      lenis.scrollTo("#curated-grid", { offset: -72 });
+    } else {
+      const grid = document.querySelector("#curated-grid");
+      if (grid) {
+        grid.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  };
+
+  const handleBackToTop = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    if (lenis) {
+      lenis.scrollTo(0);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
@@ -33,16 +49,13 @@ export default function Footer({ onSelectCategory }: FooterProps) {
 
           <a
             href="#top"
-            onClick={(e) => {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
+            onClick={handleBackToTop}
             className="font-serif text-5xl sm:text-7xl md:text-8xl font-light tracking-[0.22em] text-[#F5F0EB] hover:text-[#C6A87C] transition-colors duration-700"
           >
             PREMORA
           </a>
 
-          <p className="mt-6 max-w-lg font-sans text-xs sm:text-sm font-light leading-relaxed text-[#8C857B]">
+          <p className="mt-6 max-w-lg font-sans text-xs sm:text-sm font-light leading-relaxed text-[#A39B90]">
             Premora is a curated showcase of the world&apos;s most exclusive and
             prestigious brands—where rarity, style, and the art of living
             luxuriously converge.
@@ -59,7 +72,7 @@ export default function Footer({ onSelectCategory }: FooterProps) {
               key={link.label}
               type="button"
               onClick={() => handleLinkClick(link.category)}
-              className="cursor-pointer font-sans text-[11px] uppercase tracking-[0.22em] text-[#8C857B] hover:text-[#F5F0EB] transition-colors duration-300"
+              className="cursor-pointer font-sans text-[11px] uppercase tracking-[0.22em] text-[#A39B90] hover:text-[#F5F0EB] transition-colors duration-300"
             >
               {link.label}
             </button>
@@ -68,10 +81,10 @@ export default function Footer({ onSelectCategory }: FooterProps) {
 
         {/* Bottom Copyright */}
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center">
-          <span className="font-sans text-[10px] uppercase tracking-[0.24em] text-[#8C857B]">
+          <span className="font-sans text-[10px] uppercase tracking-[0.24em] text-[#A39B90]">
             &copy; 2026 PREMORA. ALL RIGHTS RESERVED.
           </span>
-          <span className="font-sans text-[10px] uppercase tracking-[0.24em] text-[#8C857B]">
+          <span className="font-sans text-[10px] uppercase tracking-[0.24em] text-[#A39B90]">
             QUIET LUXURY EDITORIAL ARCHIVE
           </span>
         </div>

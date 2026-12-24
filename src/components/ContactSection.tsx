@@ -73,7 +73,7 @@ function ContactCard({
       onMouseLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.85, delay: index * 0.08, ease: LUXURY_EASE }}
       className="group relative flex flex-col justify-between gap-10 border border-[#C6A87C]/20 bg-[#141417]/80 backdrop-blur-md p-7 sm:p-8 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#C6A87C]/60 overflow-hidden"
     >
@@ -101,8 +101,9 @@ function ContactCard({
       <div className="relative z-10">
         <h3 className="font-serif text-2xl sm:text-[26px] font-light text-[#F5F0EB] group-hover:text-[#E5E4E2] transition-colors">
           {channel.title}
+          <span className="sr-only"> (opens in a new tab)</span>
         </h3>
-        <p className="mt-1.5 font-sans text-xs font-light tracking-[0.04em] text-[#8C857B]">
+        <p className="mt-1.5 font-sans text-xs font-light tracking-[0.04em] text-[#A39B90]">
           {channel.subtitle}
         </p>
       </div>
@@ -115,7 +116,7 @@ export default function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative w-full scroll-mt-24 border-t border-[#C6A87C]/20 bg-[#0B0B0D] py-28 md:py-36"
+      className="relative w-full scroll-mt-24 border-t border-[#C6A87C]/20 bg-[#0B0B0D] pt-14 pb-24 md:pt-20 md:pb-28"
     >
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-16">
         {/* Header */}
@@ -125,7 +126,7 @@ export default function ContactSection() {
               <motion.p
                 initial={{ y: "100%" }}
                 whileInView={{ y: "0%" }}
-                viewport={{ once: true, amount: 0.4 }}
+                viewport={{ once: true, amount: "some" }}
                 transition={{ duration: 0.85, ease: LUXURY_EASE }}
                 className="font-sans text-[11px] uppercase tracking-[0.26em] text-[#C6A87C]"
               >
@@ -140,13 +141,13 @@ export default function ContactSection() {
                 <motion.span
                   initial={{ y: "100%" }}
                   whileInView={{ y: "0%" }}
-                  viewport={{ once: true, amount: 0.3 }}
+                  viewport={{ once: true, amount: "some" }}
                   transition={{ duration: 0.95, ease: LUXURY_EASE }}
                   className="block"
                 >
                   Curated by{" "}
                   <em className="italic font-normal text-[#C6A87C]">
-                    Dark-Vinaal.
+                    PREMORA & Co.
                   </em>
                 </motion.span>
               </span>
@@ -156,9 +157,9 @@ export default function ContactSection() {
           <motion.p
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.9, delay: 0.15, ease: LUXURY_EASE }}
-            className="max-w-md font-sans text-sm font-light leading-relaxed text-[#8C857B]"
+            className="max-w-md font-sans text-sm font-light leading-relaxed text-[#A39B90]"
           >
             For collaborations, creative direction, web craftsmanship, or
             curated conversations—reach out directly through the channels below.

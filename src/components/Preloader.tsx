@@ -15,6 +15,18 @@ export default function Preloader({ onComplete }: PreloaderProps) {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReduced) {
+      const id = requestAnimationFrame(() => {
+        setVisible(false);
+        onComplete?.();
+      });
+      return () => cancelAnimationFrame(id);
+    }
+
     let frameId: number;
     const start = performance.now();
     const duration = 1350;
@@ -22,7 +34,6 @@ export default function Preloader({ onComplete }: PreloaderProps) {
     const tick = (now: number) => {
       const elapsed = now - start;
       const t = Math.min(1, elapsed / duration);
-      // Ease out cubic for deliberate fill
       const eased = 1 - Math.pow(1 - t, 3);
       setProgress(Math.round(eased * 100));
 
@@ -84,7 +95,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
                   }}
                 />
               </div>
-              <span className="font-sans text-[10px] uppercase tracking-[0.28em] text-[#8C857B] tabular-nums">
+              <span className="font-sans text-[10px] uppercase tracking-[0.28em] text-[#A39B90] tabular-nums">
                 Curating Excellence — {progress}%
               </span>
             </div>

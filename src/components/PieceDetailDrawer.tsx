@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, Sparkles } from "lucide-react";
 import { CollectionItem } from "@/data/collections";
@@ -16,11 +16,56 @@ export default function PieceDetailDrawer({
   item,
   onClose,
 }: PieceDetailDrawerProps) {
+  const panelRef = useRef<HTMLElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const triggerElementRef = useRef<HTMLElement | null>(null);
+
   useEffect(() => {
     if (!item) return;
 
+    // Store trigger element to restore focus on close
+    triggerElementRef.current = document.activeElement as HTMLElement | null;
+
+    // Focus close button inside drawer on open
+    const focusTimer = requestAnimationFrame(() => {
+      closeButtonRef.current?.focus();
+    });
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+
+      if (e.key === "Tab" && panelRef.current) {
+        const focusable = panelRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+
+        if (focusable.length === 0) {
+          e.preventDefault();
+          return;
+        }
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey) {
+          if (
+            document.activeElement === first ||
+            !panelRef.current.contains(document.activeElement)
+          ) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (
+          document.activeElement === last ||
+          !panelRef.current.contains(document.activeElement)
+        ) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
 
     document.addEventListener("keydown", handleKeyDown);
@@ -28,8 +73,11 @@ export default function PieceDetailDrawer({
     document.body.style.overflow = "hidden";
 
     return () => {
+      cancelAnimationFrame(focusTimer);
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = prevOverflow;
+      triggerElementRef.current?.focus?.();
+      triggerElementRef.current = null;
     };
   }, [item, onClose]);
 
@@ -55,6 +103,7 @@ export default function PieceDetailDrawer({
 
           {/* Slide-over Panel */}
           <motion.aside
+            ref={panelRef}
             key="drawer-panel"
             initial={{ x: "100%" }}
             animate={{ x: "0%" }}
@@ -69,7 +118,7 @@ export default function PieceDetailDrawer({
                   {item.category}
                 </span>
                 <span className="text-[#C6A87C]/40">/</span>
-                <span className="font-sans text-[10px] uppercase tracking-[0.22em] text-[#8C857B] tabular-nums">
+                <span className="font-sans text-[10px] uppercase tracking-[0.22em] text-[#A39B90] tabular-nums">
                   {item.year}
                 </span>
                 <span className="text-[#C6A87C]/40 hidden sm:inline">/</span>
@@ -79,10 +128,11 @@ export default function PieceDetailDrawer({
               </div>
 
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={onClose}
                 aria-label="Close detail view"
-                className="cursor-pointer inline-flex h-9 w-9 items-center justify-center border border-[#C6A87C]/25 text-[#F5F0EB] hover:border-[#C6A87C] hover:text-[#C6A87C] transition-colors"
+                className="cursor-pointer inline-flex h-9 w-9 items-center justify-center border border-[#C6A87C]/25 text-[#F5F0EB] hover:border-[#C6A87C] hover:text-[#C6A87C] focus-visible:border-[#C6A87C] focus-visible:outline-none transition-colors"
               >
                 <X className="h-4 w-4" strokeWidth={1.25} />
               </button>
@@ -118,7 +168,7 @@ export default function PieceDetailDrawer({
               {/* Estimated Value & Rarity */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-y border-[#C6A87C]/20 py-6">
                 <div>
-                  <span className="block font-sans text-[10px] uppercase tracking-[0.24em] text-[#8C857B]">
+                  <span className="block font-sans text-[10px] uppercase tracking-[0.24em] text-[#A39B90]">
                     Estimated Valuation
                   </span>
                   <span className="mt-1.5 block font-serif text-2xl font-normal text-[#F5F0EB] tabular-nums">
@@ -126,7 +176,7 @@ export default function PieceDetailDrawer({
                   </span>
                 </div>
                 <div>
-                  <span className="block font-sans text-[10px] uppercase tracking-[0.24em] text-[#8C857B]">
+                  <span className="block font-sans text-[10px] uppercase tracking-[0.24em] text-[#A39B90]">
                     Provenance &amp; Rarity
                   </span>
                   <span className="mt-1.5 inline-flex items-center gap-2 font-sans text-xs font-light text-[#C6A87C]">
@@ -138,7 +188,7 @@ export default function PieceDetailDrawer({
 
               {/* Editorial Story */}
               <div>
-                <h3 className="font-sans text-[10px] uppercase tracking-[0.25em] text-[#8C857B] mb-3">
+                <h3 className="font-sans text-[10px] uppercase tracking-[0.25em] text-[#A39B90] mb-3">
                   Editorial Notes
                 </h3>
                 <p className="font-sans text-sm font-light leading-relaxed text-[#F5F0EB]/85">
@@ -148,7 +198,7 @@ export default function PieceDetailDrawer({
 
               {/* Specifications Table */}
               <div>
-                <h3 className="font-sans text-[10px] uppercase tracking-[0.25em] text-[#8C857B] mb-4">
+                <h3 className="font-sans text-[10px] uppercase tracking-[0.25em] text-[#A39B90] mb-4">
                   Key Specifications
                 </h3>
                 <div className="border-t border-[#C6A87C]/15">
@@ -157,7 +207,7 @@ export default function PieceDetailDrawer({
                       key={spec.label}
                       className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 border-b border-[#C6A87C]/15 py-3.5"
                     >
-                      <span className="font-sans text-[11px] uppercase tracking-[0.18em] text-[#8C857B]">
+                      <span className="font-sans text-[11px] uppercase tracking-[0.18em] text-[#A39B90]">
                         {spec.label}
                       </span>
                       <span className="font-sans text-xs sm:text-sm font-normal text-[#F5F0EB] tabular-nums">
@@ -170,7 +220,7 @@ export default function PieceDetailDrawer({
 
               {/* Curatorial Note Footer */}
               <div className="mt-auto pt-4">
-                <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-[#8C857B] text-center border border-[#C6A87C]/20 bg-[#0B0B0D]/60 py-3.5 px-4">
+                <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-[#A39B90] text-center border border-[#C6A87C]/20 bg-[#0B0B0D]/60 py-3.5 px-4">
                   Curated Showcase Archive — Private Acquisition Inquiry Only
                 </p>
               </div>

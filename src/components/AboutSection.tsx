@@ -38,7 +38,7 @@ export default function AboutSection() {
       id="about"
       ref={sectionRef}
       aria-labelledby="about-heading"
-      className="relative w-full scroll-mt-24 overflow-hidden border-t border-[#C6A87C]/20 bg-[#0B0B0D] py-28 md:py-40"
+      className="relative w-full scroll-mt-24 overflow-hidden border-t border-[#C6A87C]/20 bg-[#0B0B0D] pt-24 pb-14 md:pt-28 md:pb-20"
     >
       {/* Subtle Ambient Gold Radial Glow */}
       <motion.div
@@ -143,7 +143,7 @@ export default function AboutSection() {
         </div>
 
         {/* Three Minimal Pillar Highlights */}
-        <div className="mt-20 sm:mt-24 grid grid-cols-1 md:grid-cols-3 border-t border-b border-[#C6A87C]/20 divide-y md:divide-y-0 md:divide-x divide-[#C6A87C]/20">
+        <div className="mt-14 sm:mt-16 grid grid-cols-1 md:grid-cols-3 border-t border-b border-[#C6A87C]/20 divide-y md:divide-y-0 md:divide-x divide-[#C6A87C]/20">
           {PILLAR_HIGHLIGHTS.map((item, idx) => (
             <motion.div
               key={item.number}
